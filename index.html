@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#021833">
+  <meta name="description" content="An interactive journey through five ocean zones, from the sunlit surface to Challenger Deep. Explore marine life, shipwrecks and diving records with scientific references.">
+  <title>Into the Deep — Ocean Atlas</title>
+  <link rel="icon" href="assets/wave.svg">
+  <link rel="preload" href="assets/water.webp" as="image">
+  <link rel="preload" href="assets/whale.webp" as="image">
+  <link rel="stylesheet" href="ocean.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="references.js"></script>
+  <script defer src="expedition.js"></script>
+  <script defer src="ocean.js"></script>
+  <script defer src="species.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19M5 14l7 7 7-7"/></symbol>
+      <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+      <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+    </defs>
+  </svg>
+  <main id="dive">
+    <div id="world" aria-hidden="true">
+      <div id="water"></div>
+      <div id="twilight"></div>
+      <div id="landscapes"></div>
+      <div id="shadows"></div>
+      <canvas id="ocean"></canvas>
+    </div>
+    <div id="scenes"></div>
+    <header>
+      <button id="brand" aria-label="Ocean Atlas, return to surface"><img src="assets/wave.svg" alt="">Ocean Atlas</button>
+      <div class="controls">
+        <button id="sound" class="glass" aria-pressed="false">
+          <span id="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="soundLabel">Sound off</span>
+        </button>
+        <button id="menu" class="glass circle" aria-label="Dive menu" aria-haspopup="dialog"><span></span><span></span></button>
+      </div>
+    </header>
+    <aside id="gauge" aria-label="Current depth">
+      <div id="ticks"></div>
+      <div id="reading">
+        <div><span id="depth">0</span><span class="unit">m</span></div>
+        <button id="zone" aria-haspopup="dialog">Sunlight zone</button>
+      </div>
+    </aside>
+    <footer>
+      <button id="guide" aria-haspopup="dialog"><svg><use href="#book"/></svg>Field guide</button>
+      <button id="next"><span>Scroll to dive</span><svg><use href="#down"/></svg></button>
+      <div class="controls">
+        <button id="species" aria-haspopup="dialog" aria-label="Explore sea creatures">
+          <span id="portraits" aria-hidden="true"></span><span id="count"></span>
+        </button>
+        <button id="expandBtn" class="circle glass" aria-label="Enter fullscreen"><svg><use href="#expand"/></svg></button>
+      </div>
+    </footer>
+  </main>
+  <dialog id="drawer" aria-labelledby="drawerTitle">
+    <div class="drawerHead">
+      <button id="back"><svg><use href="#arrow"/></svg>Field guide</button>
+      <button id="dismiss" class="glass circle" aria-label="Close"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="panel"></div>
+  </dialog>
+  <dialog id="explorer" aria-labelledby="speciesName">
+    <div class="exhibit">
+      <div class="explorerHead">
+        <span class="eyebrow">Marine life &nbsp; / &nbsp; <span id="number"></span></span>
+        <button id="exitExplorer" class="glass circle" aria-label="Close creature explorer" autofocus><svg><use href="#close"/></svg></button>
+      </div>
+      <div aria-live="polite" class="caption">
+        <h2 id="speciesName"></h2>
+        <p id="latin"></p>
+      </div>
+      <div id="stage">
+        <button class="glass circle" id="previousAnimal" aria-label="Previous creature"><svg><use href="#arrow"/></svg></button>
+        <div id="model">
+          <img id="portrait" alt="" draggable="false">
+          <div id="markers"></div>
+          <div id="magnifier"></div>
+        </div>
+        <button class="glass circle" id="nextAnimal" aria-label="Next creature"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="feature" aria-live="polite"></div>
+      <div class="actions">
+        <button id="readAnimal" class="glass"><svg><use href="#book"/></svg>Field notes</button>
+        <button id="findAnimal" class="jump"></button>
+      </div>
+      <nav id="filmstrip" aria-label="Choose a creature"></nav>
+    </div>
+  </dialog>
+  <noscript>This interactive dive requires JavaScript. Enable it and reload the page to explore the ocean.</noscript>
+</body>
+</html>
